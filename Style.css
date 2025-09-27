@@ -1,0 +1,90 @@
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+.container {
+  width: 100%;
+}
+
+article {
+  width: 80%;
+  margin: 50px auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+table {
+  width: 100%;
+}
+
+table,
+th,
+td,
+tr {
+  border: 1px solid black;
+  border-collapse: collapse;
+  padding: 10px;
+}
+th {
+  background: purple;
+  color: #fff;
+}
+
+.add-data {
+  font-size: 25px;
+  color: blue;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.container-add {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  width: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  position: fixed;
+  top: 0;
+  left: 0;
+}
+
+.add-form-data {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  background: #fff;
+  border-radius: 8px;
+  padding: 20px;
+  width: 400px;
+}
+
+input {
+  padding: 10px 20px;
+  border: 1px solid grey;
+  outline: none;
+  border-radius: 5px;
+}
+
+button {
+  padding: 10px 20px;
+  background: purple;
+  color: #fff;
+  border-radius: 5px;
+  cursor: pointer;
+  border: none;
+}
+.h1 {
+  text-align: center;
+  color: purple;
+}
+
+.fa-xmark {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  font-size: 30px;
+  color: #fff;
+  cursor: pointer;
+}
