@@ -42,3 +42,45 @@ closeBtnAdd.addEventListener(
   "click",
   (e) => (containerAdd.style.display = "none")
 );
+
+//! add the data
+let addFormData = document.querySelector(".add-form-data");
+addFormData.onsubmit = (e) => {
+  e.preventDefault();
+  let data = new FormData(addFormData);
+  let fD = Object.fromEntries(data);
+  addUserData(fD);
+};
+
+async function addUserData(formData) {
+  await window.fetch("http://localhost:3000/users", {
+    method: "POST",
+    headers: {
+      "Contenet-Type": "application/json",
+    },
+    body: JSON.stringify(formData),
+  });
+}
+
+
+//! read the data
+async function readUserData (id){
+  let data = await window.fetch(`http:/?localhost:3000/users/${id}`);
+  let finalData = await data.json();
+  console.log(finalData);
+}
+let handlRead = (e,id) =>{
+  readUserData(id);
+}
+
+//! delete the data 
+let handleDelete = (e,id) =>{
+  console.log(id);
+  let res = window.confirm("Are you sure? Do you want to delete.")
+  if(res){
+    window.fetch(`http://localhost:3000/users/${id}`,{
+      method:"DELETE",
+    });
+    window.location.reload();
+  }
+}
